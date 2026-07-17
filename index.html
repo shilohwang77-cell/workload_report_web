@@ -69,15 +69,20 @@
   .stat-card .note { font-size: 12px; color: #999; margin-top: 5px; }
   /* ---------- Charts ---------- */
   .charts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    margin-bottom: 22px;
+    gap: 16px;
+  }
+  .chart-box {
+    min-width: 0;
+    text-align: center;
     background: #fff;
     border-radius: 6px;
     box-shadow: 0 1px 4px rgba(0,0,0,0.07);
-    display: flex;
     padding: 22px 12px 14px;
-    margin-bottom: 22px;
-    gap: 8px;
   }
-  .chart-box { flex: 1; text-align: center; min-width: 0; }
   .chart-title { font-size: 14px; font-weight: 700; color: #444; line-height: 1.45; margin-bottom: 8px; }
   .chart-title .en { display: block; }
   .chart-box svg { width: 100%; height: auto; }
@@ -149,7 +154,7 @@
     .stat-card .label { font-size: 11px; }
     .stat-card .value { font-size: 21px; }
     .stat-card .note { font-size: 10px; }
-    .charts { flex-direction: column; gap: 24px; }
+    .charts { grid-template-columns: 1fr; gap: 16px; }
     /* table → stacked cards */
     thead { display: none; }
     table, tbody, tr, td { display: block; width: 100%; }
@@ -158,7 +163,7 @@
     tbody td.cat { padding-top: 16px; font-size: 16px; }
     .hours, .pct { text-align: left; }
     tbody td.pct { padding-bottom: 18px; }
-    .hours::before { content: "時數/週："; font-size: 12px; color: #999; font-weight: 400; }
+    .hours::before { content: "總時數/週："; font-size: 12px; color: #999; font-weight: 400; }
     .pct::before   { content: "佔比：";   font-size: 12px; color: #999; font-weight: 400; }
   }
 </style>
@@ -167,7 +172,7 @@
 <div class="wrap">
 
   <header class="fade">
-    <h1>增加 UED Web Team 設計人力 評估與建議</h1>
+    <h1>增加 UED Web Team 設計人力建議</h1>
     <div class="subtitle">每週工時盤點</div>
   </header>
 
@@ -253,7 +258,7 @@
         <tr>
           <th style="width:16%">工作範疇</th>
           <th style="width:66%">具體項目與常態任務</th>
-          <th class="num" style="width:9%">時數/週</th>
+          <th class="num" style="width:9%">總時數/週</th>
           <th class="num" style="width:9%">佔比</th>
         </tr>
       </thead>
